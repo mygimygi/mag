@@ -40,7 +40,7 @@
   UI.afterDiff = () => { if (S().lookDone) UI.stages(); else UI.dress('start'); };
   // ---------- difficulty (asked once at the first start; can be changed in the settings) ----------
   make('diff', '', `<h1 class="title" style="position:absolute;top:60px">난이도를 골라요</h1><div class="row df-row">
-    <button class="df-card easy" data-d="easy"><b>쉬움</b><span>하늘을 나는 박쥐가 나오지 않아요<br>몬스터가 40% 느려요</span></button>
+    <button class="df-card easy" data-d="easy"><b>쉬움</b><span>하늘을 나는 박쥐가 나오지 않아요<br>몬스터가 50% 느려요</span></button>
     <button class="df-card normal" data-d="normal"><b>보통</b><span>모든 몬스터가 나와요<br>기본 속도예요</span></button></div><p class="df-note">설정에서 언제든 바꿀 수 있어요</p>`);
   UI.diff = () => UI.show('diff');
   on(screens.diff, '[data-d]', (e, b) => { const st = S().settings; st.diff = b.dataset.d; st.diffDone = true; MP.Save.save(); UI.afterDiff(); });
