@@ -166,8 +166,8 @@
       this.dropAcc = 0; this.dropGiven = 0; this.hint = ''; this.hintT = 0; this.tut = s.tutorial ? 0 : -1; this.shake = 0; this.windX = 0; this.banner = { text: 'STAGE ' + n, sub: s.name, t: 0, dur: 2.0 }; this.nopeSeen = false; this.kills = 0;
       this.assist = Math.min(3, (MP.fails && MP.fails[n]) || 0);                 // each failed try slows the monsters a little (max -15%)
       this.shieldHit = 0;
-      this.easy = sv.settings.diff === 'easy';                       // easy: no bats, every monster 10% slower
-      this.speedMul = (1 + (n - 1) * 0.03) * (1 - this.assist * 0.05) * (this.easy ? 0.9 : 1); this.nozzle = { x: 318, y: G - 42 }; this.result = null;
+      this.easy = sv.settings.diff === 'easy';                       // easy: no bats, every monster 25% slower
+      this.speedMul = (1 + (n - 1) * 0.03) * (1 - this.assist * 0.05) * (this.easy ? 0.75 : 1); this.nozzle = { x: 318, y: G - 42 }; this.result = null;
       MP.Input.jumpEdge = false; MP.Audio.hum(false);
       MP.Audio.music(s.bgm);
       if (n === 10) this.say('전자석을 강화하면 더 멀리, 더 세게 끌어당겨요!', 5);
